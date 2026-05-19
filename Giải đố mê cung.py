@@ -85,8 +85,6 @@ def load_level(): # Hàm để tải level mới, cập nhật các biến toàn
     rows = len(maze) # Số hàng = độ dài của mảng maze
     cols = len(maze[0]) # Số cột = độ dài của hàng đầu tiên (giả sử tất cả hàng có cùng số cột)
     
-    # Tính TILE_SIZE sao cho vừa khít SCREEN_SIZE
-    # Chúng ta lấy SCREEN_SIZE chia cho số lượng ô lớn nhất (hàng hoặc cột)
     tile_size = screen_size[0] // max(rows, cols) # Kích thước mỗi ô vuông, đảm bảo vừa khít
     
     # Reset vị trí nhân vật
@@ -99,8 +97,8 @@ load_level()
 # --- 2. ĐỊNH NGHĨA MÀU SẮC (RGB) ---
 white = (240, 240, 240) # Đường đi
 black = (50, 50, 50)    # Tường
-red = (255, 100, 100)   # Nhân vật
-green = (50, 200, 50)   # Đích đến
+'''red = (255, 100, 100)   # Nhân vật
+green = (50, 200, 50)   # Đích đến'''
 
 # --- 3. QUẢN LÝ NHÂN VẬT ---
 # Vị trí xuất phát ban đầu: Hàng 1, Cột 1
@@ -131,7 +129,7 @@ def draw_maze():
             elif maze[row][col] == 0:
                 pygame.draw.rect(screen, white, (x, y, tile_size, tile_size))
             elif maze[row][col] == 2:
-                pygame.draw.rect(screen, green, (x, y, tile_size, tile_size))
+                '''pygame.draw.rect(screen, green, (x, y, tile_size, tile_size))'''
                 goal_img = pygame.transform.scale(goal, (tile_size, tile_size)) 
                 screen.blit(goal_img, (x, y, tile_size, tile_size)) # Vẽ ảnh đích đến, căn giữa ô
 
@@ -143,8 +141,8 @@ running = True
 won = False
 
 while running:
-    # Giới hạn tốc độ khung hình (30 FPS)
-    clock.tick(30)
+    # Giới hạn tốc độ khung hình (60 FPS)
+    clock.tick(60)
     
     # Lắng nghe các sự kiện từ người chơi
     for event in pygame.event.get():
@@ -152,7 +150,7 @@ while running:
             running = False
             
         # Xử lý phím mũi tên (chỉ cho di chuyển nếu chưa thắng)
-        if event.type == pygame.KEYDOWN and not won: # Nếu có phím được nhấn và chưa thắng
+        if event.type == pygame.KEYDOWN and not won: 
             if event.key == pygame.K_UP:    move_player(0, -1)
             if event.key == pygame.K_DOWN:  move_player(0, 1)
             if event.key == pygame.K_LEFT:  move_player(-1, 0)
@@ -169,7 +167,7 @@ while running:
     char_y = player_pos[0] * tile_size + tile_size // 2 # Hàng * Kích thước ô + Phân nửa ô để căn giữa
     '''pygame.draw.circle(screen, red, (char_x, char_y), int(tile_size * 0.4))'''
 
-    character_img = pygame.transform.scale(character, (tile_size, tile_size))
+    character_img = pygame.transform.scale(character, (tile_size, tile_size)) #
     screen.blit(character_img, (char_x - tile_size // 2, char_y - tile_size // 2)) # Vẽ ảnh nhân vật, trừ đi phân nửa kích thước ô để căn giữa
 
 # 3. Kiểm tra chạm đích (số 2)
@@ -181,21 +179,12 @@ while running:
         if current_level < len(levels):
             load_level() # Tải màn mới
         else:
-            # Nếu đã hết level (phá đảo)
+        # Nếu đã hết level (phá đảo)
             won = True
-            '''screen.fill((240, 240, 240)) #FILL MÀU MÀN HÌNH'''
-            screen.blit(background_img, (0, 0)) # Vẽ ảnh nền từ tọa độ (0,0)
-            font = pygame.font.SysFont(None, 80) # Tạo font chữ mặc định với kích thước 80
-            text_surface = font.render("YOU WIN!", True, green) # Tạo bề mặt chữ "YOU WIN!" với màu xanh lá cây
-            
-            # Tính lại WIDTH, HEIGHT dựa trên màn cuối cùng để căn giữa chữ
-            ''' WIDTH = len(maze[0]) * tile_size # Số cột * Kích thước ô
-            HEIGHT = len(maze) * tile_size # Số hàng * Kích thước ô
-            text_rect = text_surface.get_rect(center=(WIDTH // 2, HEIGHT // 2)) # Lấy hình chữ nhật của text_surface và căn giữa nó trong màn hình
-            screen.blit(text_surface, text_rect) # Vẽ bề mặt chữ lên'''
-
+            screen.blit(background_img, (0, 0)) # Vẽ ảnh nền từ tọa độ (0,0)            
             screen.blit(text_img, (-15,85)) # Vẽ ảnh chữ "YOU WIN!" lên từ góc trên bên trái (0,0)
-    # 4. Đẩy bản vẽ ra màn hình
+    
+# 4. Đẩy bản vẽ ra màn hình
     pygame.display.flip()
 
 # Kết thúc an toàn
